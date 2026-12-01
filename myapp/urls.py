@@ -15,4 +15,5 @@ urlpatterns = [
     path("contact/",views.contact,name="contact"),
     path("updateprofile/",views.updateprofile,name="updateprofile"),
     path("logout/",views.userlogout,name="logout"),
+    path('test500/', views.test500),
 ]   

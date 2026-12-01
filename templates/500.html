@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Server Error | iSTUDIO</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: #e5f0f0;
+            color: #102f29;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 0 30px;
+        }
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid white;
+        }
+
+        .logo {
+            font-size: 35px;
+            font-weight: 500;
+            color: #102f29;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #172e2b;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #168078;
+        }
+
+        /* Main Section */
+
+        .error-section {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .error-content {
+            flex: 1;
+        }
+
+        .error-content h1 {
+            font-size: clamp(80px, 12vw, 170px);
+            font-weight: 500;
+            line-height: 1;
+            color: #126e68;
+        }
+
+        .error-content h2 {
+            font-size: 42px;
+            font-weight: 500;
+            margin: 15px 0;
+        }
+
+        .error-content p {
+            font-size: 19px;
+            color: #526b67;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: #126e68;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            border: 2px solid #126e68;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background: transparent;
+            color: #126e68;
+        }
+
+        /* Right Side Design */
+
+        .error-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-box {
+            width: 90%;
+            max-width: 480px;
+            height: 350px;
+            background: #126e68;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-icon {
+            width: 85%;
+            height: 85%;
+            background: #e5f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .error-icon span {
+            font-size: 110px;
+            color: #126e68;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .error-icon p {
+            font-size: 20px;
+            color: #102f29;
+        }
+
+        /* Bottom Features */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 30px 0;
+            border-top: 1px solid white;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 17px;
+        }
+
+        .feature-box {
+            width: 38px;
+            height: 38px;
+            border: 2px solid white;
+            flex-shrink: 0;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .error-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 0;
+            }
+
+            .error-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .image-box {
+                width: 100%;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            .error-content h2 {
+                font-size: 30px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .image-box {
+                height: 280px;
+            }
+
+            .logo {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Navbar -->
+        <nav>
+            <a href="/" class="logo">iSTUDIO</a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Projects</a>
+                <a href="#">Pages</a>
+                <a href="#">Contact</a>
+                <a href="mailto:matinaibani8@gmail.com">
+                    matinaibani8@gmail.com
+                </a>
+            </div>
+        </nav>
+
+        <!-- 500 Error Section -->
+        <section class="error-section">
+
+            <div class="error-content">
+
+                <h1>500</h1>
+
+                <h2>
+                    Internal Server <span style="color:#168078">Error</span>
+                </h2>
+
+                <p>
+                    Oops! Something went wrong on our server.
+                    We are working to fix the issue.
+                    Please try again later.
+                </p>
+
+                <a href="/index" class="home-btn">
+                    Back To Home
+                </a>
+
+            </div>
+
+            <div class="error-image">
+
+                <div class="image-box">
+
+                    <div class="error-icon">
+                        <span>500</span>
+                        <p>Something Went Wrong!</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Features -->
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-box"></div>
+                <span>Crafted Furniture</span>
+            </div>
+
+            <div class="feature">
+                <div class="feature-box"></div>
+                <span>Sustainable Material</span>
+            </div>
+
+            <div class="feature">
+                <div class="feature-box"></div>
+                <span>Innovative Architects</span>
+            </div>
+
+            <div class="feature">
+                <div class="feature-box"></div>
+                <span>Budget Friendly</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -113,3 +113,6 @@ def updateprofile(request):
 def userlogout(request):
     logout(request)
     return redirect("/login")
+
+def test500(request):
+    return render(request, "500.html", status=500)
