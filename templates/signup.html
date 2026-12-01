@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | iSTUDIO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #116d68;
+            --dark: #092c29;
+            --background: #e7f1f0;
+            --muted: #718581;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--dark);
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #cbdad8;
+        }
+
+        .logo {
+            font-size: 30px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-link {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 10px 25px;
+            border: 1px solid var(--primary);
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Section */
+
+        .auth-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 450px;
+            align-items: center;
+            gap: 70px;
+        }
+
+        /* Welcome Section */
+
+        .welcome-section h1 {
+            font-size: 60px;
+            font-weight: 500;
+            line-height: 1.2;
+            margin: 25px 0;
+        }
+
+        .welcome-section h1 span {
+            display: block;
+            color: var(--primary);
+        }
+
+        .tagline {
+            color: var(--primary);
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .welcome-section p {
+            max-width: 450px;
+            color: #536d69;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .welcome-footer {
+            margin-top: 40px;
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        /* Form Card */
+
+        .form-card {
+            background: white;
+            padding: 40px;
+            border-top: 4px solid var(--primary);
+            box-shadow: 0 20px 60px rgba(9, 44, 41, 0.08);
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .small-heading {
+            color: var(--primary);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .form-heading h2 {
+            font-size: 28px;
+            font-weight: 500;
+            margin: 12px 0;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Input Fields */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce6e4;
+            background: #fbfdfd;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(17, 109, 104, 0.08);
+        }
+
+        .form-group input::placeholder {
+            color: #a1b1ae;
+        }
+
+        /* Button */
+
+        .auth-button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-button:hover {
+            background: #0b514d;
+        }
+
+        /* Bottom Link */
+
+        .form-bottom {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .form-bottom a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-bottom a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+
+        .page-footer {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid #cbdad8;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .auth-container {
+                grid-template-columns: 1fr 400px;
+                gap: 30px;
+            }
+
+            .welcome-section h1 {
+                font-size: 45px;
+            }
+
+            .form-card {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 40px 0;
+            }
+
+            .welcome-section h1 {
+                font-size: 42px;
+            }
+
+            .welcome-section p {
+                font-size: 13px;
+            }
+
+            .form-card {
+                padding: 30px 24px;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            min-width: 0;
+        }
+
+        @media (max-width: 400px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <nav class="navbar">
+            <a href="/" class="logo">iSTUDIO</a>
+            <a href="/login" class="nav-link">Login</a>
+        </nav>
+
+        <main class="auth-container">
+
+            <section class="welcome-section">
+
+                <span class="tagline">WELCOME TO iSTUDIO</span>
+
+                <h1>
+                    Create Your
+                    <span>Dream Space</span>
+                </h1>
+
+                <p>
+                    Join our creative community and discover
+                    beautiful ideas for your home.
+                </p>
+
+                <div class="welcome-footer">
+                    ✦ Designing beautiful spaces since 1990
+                </div>
+
+            </section>
+
+            <section class="form-card">
+
+                <div class="form-heading">
+                    <span class="small-heading">GET STARTED</span>
+                    <h2>Create Account</h2>
+                    <p>Enter your details to get started.</p>
+                </div>
+
+                <form action="#" method="POST">
+                    {% csrf_token %}
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="firstname">First Name</label>
+                            <input type="text" id="firstname" name="firstname" placeholder="First name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastname">Last Name</label>
+                            <input type="text" id="lastname" name="lastname" placeholder="Last name" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="Enter city" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" name="state" placeholder="Enter state" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" name="number" placeholder="Enter mobile number"
+                            pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Create Account →
+                    </button>
+
+                </form>
+
+                <p class="form-bottom">
+                    Already have an account?
+                    <a href="/login">Login</a>
+                </p>
+
+            </section>
+
+        </main>
+
+        <footer class="page-footer">
+            © 2026 iSTUDIO. All rights reserved.
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

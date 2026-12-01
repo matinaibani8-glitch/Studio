@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update Profile | iSTUDIO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #e4f0ef;
+            color: #092e2b;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            border-bottom: 1px solid white;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 500;
+            color: #092e2b;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: #0e6965;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .page-container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(9, 46, 43, 0.08);
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #71817f;
+            font-size: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d6e2e0;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+            color: #092e2b;
+            background: #fbfdfd;
+        }
+
+        .form-group input:focus {
+            border-color: #0e6965;
+            box-shadow: 0 0 0 3px rgba(14, 105, 101, 0.1);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 6px;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            border: 1px solid #0e6965;
+            color: #0e6965;
+            background: white;
+        }
+
+        .update-btn {
+            border: 1px solid #0e6965;
+            background: #0e6965;
+            color: white;
+        }
+
+        .update-btn:hover {
+            background: #095450;
+        }
+
+        @media (max-width: 600px) {
+            .page-container {
+                margin: 20px auto;
+            }
+
+            .profile-card {
+                padding: 25px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/index" class="logo">iSTUDIO</a>
+
+        <a href="/index" class="back-link">
+            ← Back to Home
+        </a>
+    </nav>
+
+    <div class="page-container">
+
+        <div class="profile-card">
+
+            <div class="heading">
+                <h1>Update Your Profile</h1>
+                <p>Manage your personal information and keep your profile up to date.</p>
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="firstname">First Name</label>
+                        <input
+                            type="text"
+                            id="firstname"
+                            name="firstname"
+                            value="{{uid.firstname}}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastname">Last Name</label>
+                        <input
+                            type="text"
+                            id="lastname"
+                            name="lastname"
+                            value="{{ uid.lastname }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ uid.email }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input
+                            type="tel"
+                            id="mobile"
+                            name="number"
+                            value="{{ uid.number }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            value="{{ uid.city }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="state">State</label>
+                        <input
+                            type="text"
+                            id="state"
+                            name="state"
+                            value="{{ uid.state }}"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/index" class="btn cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn update-btn">
+                        Update Profile
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
